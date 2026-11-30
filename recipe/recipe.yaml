@@ -14,7 +14,7 @@ source:
     - 0001-use-system-tinyxml2.patch
 
 build:
-  number: 0
+  number: 1
   skip:
     - not linux
     - hip_compiler_version in (None, "None")
