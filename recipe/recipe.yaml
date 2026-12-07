@@ -14,7 +14,7 @@ source:
     - 0001-use-system-tinyxml2.patch
 
 build:
-  number: 1
+  number: 2
   skip:
     - not linux
     - hip_compiler_version in (None, "None")
@@ -47,6 +47,9 @@ outputs:
       ignore_run_exports:
         from_package:
           - libboost-devel
+          # msgpack-cxx is header-only; its run export is a runtime dependency
+          # nothing in librocroller needs, see conda-forge/msgpack-cxx-feedstock#16.
+          - msgpack-cxx
           # Only the build-time GPUArchitectureGenerator links tinyxml2.
           - tinyxml2
     build:
@@ -70,6 +73,7 @@ outputs:
       ignore_run_exports:
         from_package:
           - libboost-devel
+          - msgpack-cxx
           - tinyxml2
 
     tests:
