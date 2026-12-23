@@ -33,7 +33,7 @@ hip_compiler_version:
 libboost_devel:
 - '1.90'
 msgpack_cxx:
-- '7'
+- '9'
 spdlog:
 - '1.17'
 target_platform:
